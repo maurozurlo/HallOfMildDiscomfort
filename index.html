@@ -4,15 +4,21 @@
 <head>
 	<title>HALL OF MILD DISCOMFORT</title>
 	<meta charset=utf-8 />
-	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+	<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 	<link type="text/css" rel="stylesheet" href="main.css">
 </head>
 
 <body>
 	<div id="info">
-		MOUSE to look around and to throw heads<br />
-		WASD to move and SPACE to jump<br />
-		C to switch camera (classic / build)
+		<span class="desktop-only">
+			MOUSE to look around and to throw heads<br />
+			WASD to move and SPACE to jump<br />
+			C to switch camera (classic / build)
+		</span>
+		<span class="touch-only">
+			LEFT thumb to walk, RIGHT thumb to look<br />
+			hold THROW to charge a head
+		</span>
 	</div>
 	<div id="container"></div>
 

@@ -109,7 +109,12 @@ export function updateHeadSprites(camera) {
 
 const throwDir = new THREE.Vector3();
 
-// `chargeSeconds` is how long the mouse button was held: longer throws go further.
+// How charged a throw is (0..1) after holding the button this long.
+export function chargeFraction(chargeSeconds) {
+	return 1 - Math.exp(-chargeSeconds);
+}
+
+// `chargeSeconds` is how long the throw button was held: longer throws go further.
 export function throwHead(chargeSeconds) {
 	if (heads.length === 0) return; // still loading
 
@@ -119,7 +124,7 @@ export function throwHead(chargeSeconds) {
 	getLookDirection(throwDir);
 	head.collider.center.copy(player.collider.end).addScaledVector(throwDir, player.collider.radius * 1.5);
 
-	const impulse = 15 + 30 * (1 - Math.exp(-chargeSeconds));
+	const impulse = 15 + 30 * chargeFraction(chargeSeconds);
 
 	head.velocity.copy(throwDir).multiplyScalar(impulse);
 	head.velocity.addScaledVector(player.velocity, 2);

@@ -7,6 +7,7 @@ export const STEPS_PER_FRAME = 5;
 export const MAX_FRAME_TIME = 0.05; // seconds; longer frames (tab switch, hitch) are clamped
 
 export const MOUSE_SENSITIVITY = 1 / 500; // radians per pixel of mouse movement
+export const TOUCH_LOOK_SENSITIVITY = 1 / 200; // radians per pixel of finger drag
 
 export const NUM_HEADS = 100;
 

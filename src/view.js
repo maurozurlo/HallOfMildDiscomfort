@@ -69,7 +69,8 @@ export function createView(renderer, player, buildPass) {
 			canvas.style.height = `${height}px`;
 			canvas.style.imageRendering = 'pixelated';
 		} else {
-			renderer.setPixelRatio(window.devicePixelRatio);
+			// Phones report 3x or more; 2x looks the same at their size and draws far fewer pixels.
+			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 			renderer.setSize(width, height);
 			canvas.style.imageRendering = '';
 		}

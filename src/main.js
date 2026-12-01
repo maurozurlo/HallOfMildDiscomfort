@@ -7,7 +7,8 @@ import { setParallaxSky } from './sky.js';
 import { createHud } from './hud.js';
 import { fbxLoader } from './assets.js';
 import { sounds, play, crossfade, toggleMusic } from './audio.js';
-import { keyStates, initInput, createCheats } from './input.js';
+import { initInput, readMovement, createCheats } from './input.js';
+import { initTouchControls } from './touch.js';
 import { player, placePlayer, look, applyControls, updatePlayer } from './player.js';
 import { heads, headSpriteMaterials, loadHeads, throwHead, updateHeads, setHeadSprites, updateHeadSprites } from './heads.js';
 import { loadTrigger, checkTrigger } from './trigger.js';
@@ -35,15 +36,26 @@ const checkCheats = createCheats({
 	idkfa: () => alert("You're out of your element Space Marine!"),
 });
 
+const toggleCameraMode = () => setCameraMode(view.modeName === 'classic' ? 'build' : 'classic');
+
 initInput(container, {
 	onLook: (dx, dy) => look(dx * MOUSE_SENSITIVITY, dy * MOUSE_SENSITIVITY),
 	onThrow: throwHead,
 	onKeyPress(event) {
 		if (event.key.toLowerCase() === 'm') toggleMusic();
-		if (event.code === 'KeyC') setCameraMode(view.modeName === 'classic' ? 'build' : 'classic');
+		if (event.code === 'KeyC') toggleCameraMode();
 		checkCheats(event);
 	},
 });
+
+initTouchControls({
+	onLook: look,
+	onThrow: throwHead,
+	onToggleCamera: toggleCameraMode,
+	onToggleMusic: toggleMusic,
+});
+
+const move = { forward: 0, right: 0, jump: false };
 
 // --- camera modes -------------------------------------------------------------------------------
 
@@ -122,7 +134,7 @@ function animate() {
 	const deltaTime = Math.min(MAX_FRAME_TIME, clock.getDelta()) / STEPS_PER_FRAME;
 
 	for (let i = 0; i < STEPS_PER_FRAME; i++) {
-		applyControls(deltaTime, keyStates);
+		applyControls(deltaTime, readMovement(move));
 		updatePlayer(deltaTime, level.octree);
 		updateHeads(deltaTime, level.octree, checkTrigger);
 		teleportPlayerIfOutOfBounds();

@@ -60,16 +60,15 @@ function getSideVector(target) {
 
 const moveDir = new THREE.Vector3();
 
-export function applyControls(deltaTime, keyStates) {
+// `move` is { forward, right, jump } from readMovement(): -1..1 per axis (each key counts as 1).
+export function applyControls(deltaTime, move) {
 	// gives a bit of air control
 	const speedDelta = deltaTime * (player.onFloor ? 25 : 8);
 
-	if (keyStates['KeyW']) player.velocity.add(getForwardVector(moveDir).multiplyScalar(speedDelta));
-	if (keyStates['KeyS']) player.velocity.add(getForwardVector(moveDir).multiplyScalar(-speedDelta));
-	if (keyStates['KeyA']) player.velocity.add(getSideVector(moveDir).multiplyScalar(-speedDelta));
-	if (keyStates['KeyD']) player.velocity.add(getSideVector(moveDir).multiplyScalar(speedDelta));
+	if (move.forward) player.velocity.add(getForwardVector(moveDir).multiplyScalar(speedDelta * move.forward));
+	if (move.right) player.velocity.add(getSideVector(moveDir).multiplyScalar(speedDelta * move.right));
 
-	if (player.onFloor && keyStates['Space']) player.velocity.y = 15;
+	if (player.onFloor && move.jump) player.velocity.y = 15;
 }
 
 function collideWithWorld(octree) {

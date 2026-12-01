@@ -1,8 +1,19 @@
 // Keyboard and mouse. Holds which keys are down; reports looks, throws and key presses through callbacks.
+// Touch controls (touch.js) write the joystick and jump button into `touchMove`.
 
 export const keyStates = {};
+export const touchMove = { forward: 0, right: 0, jump: false };
 
 let mouseDownTime = 0;
+
+// Keyboard and joystick combined, as { forward, right, jump } (see applyControls()).
+export function readMovement(out) {
+	const key = (code) => (keyStates[code] ? 1 : 0);
+	out.forward = key('KeyW') - key('KeyS') + touchMove.forward;
+	out.right = key('KeyD') - key('KeyA') + touchMove.right;
+	out.jump = Boolean(keyStates['Space']) || touchMove.jump;
+	return out;
+}
 
 export function initInput(container, { onLook, onThrow, onKeyPress }) {
 	document.addEventListener('keydown', (event) => {
