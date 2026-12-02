@@ -30,8 +30,10 @@ export function initInput(container, { onLook, onThrow, onKeyPress }) {
 		mouseDownTime = performance.now();
 	});
 
+	// Only while the mouse is captured. Phones fake a mouseup after every tap, and iOS has no pointer
+	// lock at all (pointerLockElement is undefined there), so a looser check throws on every tap.
 	document.addEventListener('mouseup', () => {
-		if (document.pointerLockElement !== null) onThrow((performance.now() - mouseDownTime) / 1000);
+		if (document.pointerLockElement === document.body) onThrow((performance.now() - mouseDownTime) / 1000);
 	});
 
 	document.body.addEventListener('mousemove', (event) => {
